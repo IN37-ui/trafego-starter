@@ -1,0 +1,65 @@
+workflow:
+  id: wf-ciclo-trafego
+  name: "Ciclo Completo de Trafego"
+  version: "1.0.0"
+  description: |
+    Fluxo completo de gestao de trafego pago:
+    Estrategia -> Criativos -> Lancamento -> Analise -> Otimizacao.
+    Ciclo continuo para gestores de trafego pago.
+  trigger: "*ciclo"
+  entry_agent: head
+  type: sequential
+
+phases:
+  - id: estrategia
+    name: "Criar Estrategia de Campanha"
+    agent: estrategista
+    task: tasks/criar-estrategia.md
+    description: "Define publicos, estrutura de campanhas, divisao de orcamento e KPIs"
+    outputs:
+      - plano_campanha: markdown
+    checkpoint:
+      gate: "Plano de campanha completo com estrutura, orcamento e KPIs definidos"
+      veto: "Orcamento, objetivo ou produto nao informados"
+
+  - id: criativos
+    name: "Criar Criativos"
+    agent: estrategista
+    task: tasks/criar-criativo.md
+    depends_on: [estrategia]
+    description: "Cria conceitos de anuncio com hooks, copy e direcao visual para cada etapa do funil"
+    outputs:
+      - criativos: markdown
+    checkpoint:
+      gate: "Minimo 3 conceitos de anuncio com angulos diferentes"
+      veto: "Plano de campanha nao definido"
+
+  - id: analise
+    name: "Analisar Performance"
+    agent: analista
+    task: tasks/analisar-campanha.md
+    depends_on: [criativos]
+    description: "Ativado apos 7+ dias de campanha rodando. Transforma metricas em diagnostico."
+    outputs:
+      - diagnostico: markdown
+    checkpoint:
+      gate: "Diagnostico com metricas calculadas e 3 acoes priorizadas"
+      veto: "Menos de 7 dias de dados disponíveis"
+
+  - id: otimizacao
+    name: "Otimizar Campanhas"
+    agent: gestor
+    task: tasks/otimizar-campanha.md
+    depends_on: [analise]
+    description: "Define exatamente o que pausar, escalar, duplicar e ajustar"
+    outputs:
+      - acoes_otimizacao: markdown
+    checkpoint:
+      gate: "Acoes concretas definidas com motivo e impacto esperado"
+      veto: "Meta de CPA ou ROAS nao definida"
+
+completion_criteria:
+  - "Plano de campanha criado com estrutura completa"
+  - "Minimo 3 criativos por etapa do funil"
+  - "Diagnostico de performance apos 7+ dias de dados"
+  - "Acoes de otimizacao executadas no Gerenciador"

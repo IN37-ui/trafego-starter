@@ -1,0 +1,31 @@
+name: trafego-starter
+version: "1.0.0"
+short-title: "Squad de Trafego Pago"
+description: "Squad de trafego pago com 4 agentes: head (orquestrador), estrategista, gestor, analista. Base de conhecimento CST com 35 PDFs originais. Zero dependencias de API — tudo via paste/texto."
+author: "CST-Claudecode"
+license: MIT
+slashPrefix: trafego
+entry_agent: head
+
+tags:
+  - trafego-pago
+  - meta-ads
+  - google-ads
+  - estrategia
+  - otimizacao
+  - analise
+
+components:
+  tasks:
+    - tasks/criar-estrategia.md
+    - tasks/criar-criativo.md
+    - tasks/otimizar-campanha.md
+    - tasks/analisar-campanha.md
+    - tasks/diagnosticar.md
+  agents:
+    - agents/head.md
+    - agents/estrategista.md
+    - agents/gestor.md
+    - agents/analista.md
+  workflows:
+    - workflows/wf-ciclo-trafego.yaml
