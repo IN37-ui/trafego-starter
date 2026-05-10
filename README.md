@@ -14,11 +14,23 @@ Squad especializado em gestao de trafego pago para Meta Ads e Google Ads. 4 agen
 
 ## Instalacao
 
-1. Copie a pasta `trafego-starter/` para o seu computador
-2. Abra o terminal dentro da pasta
-3. Execute `claude` para iniciar
+Veja o [INSTALL.md](INSTALL.md) para o guia completo. Resumo rapido:
 
-O squad carrega automaticamente via `CLAUDE.md`.
+**Linux / Mac / WSL:**
+```bash
+gh repo clone IN37-ui/squad-trafego-pago
+cd squad-trafego-pago
+claude
+```
+
+**Windows PowerShell:**
+```powershell
+gh repo clone IN37-ui/squad-trafego-pago
+Set-Location squad-trafego-pago
+claude
+```
+
+> Scripts de instalacao automatica: `install.sh` (Linux/Mac/WSL) e `install.ps1` (Windows). O squad carrega automaticamente via `CLAUDE.md`.
 
 ---
 
