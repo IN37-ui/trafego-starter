@@ -1,6 +1,6 @@
 # Squad de Trafego Pago
 
-Squad especializado em gestao de trafego pago para Meta Ads e Google Ads. 4 agentes com base de conhecimento do curso Subido de Trafego (CST). Zero dependencias de API — tudo funciona via texto e paste.
+Squad especializado em gestao de trafego pago para Meta Ads e Google Ads. 4 agentes principais + 5 skills/personas extras, com base de conhecimento do curso Subido de Trafego (CST). Zero dependencias de API — tudo funciona via texto e paste.
 
 ---
 
@@ -30,6 +30,16 @@ O squad carrega automaticamente via `CLAUDE.md`.
 | `@estrategista` | Planos de campanha, criativos, audiencias | Nova campanha, briefing de cliente |
 | `@gestor` | Otimizacao: pausar, escalar, duplicar, ajustar | Campanhas ativas que precisam de ajuste |
 | `@analista` | Analise de metricas, diagnostico de performance | Quando tem dados e quer entender o que aconteceu |
+
+### Skills Extras (em `skills/`)
+
+| Skill | O Que Faz | Quando Usar |
+|-------|-----------|-------------|
+| `criativo` | Arquiteto de anuncios — hooks, copy, formatos | Brief de criativo, novos angulos |
+| `escalador` | Escala vertical/horizontal de campanhas | Campanha estavel e perfilhando bem |
+| `pixel` | Configuracao e debug de Pixel/CAPI | Tracking quebrado, eventos ausentes |
+| `pedro-sobral` | Persona consultiva do Ninja Supremo do Trafego | Decisoes que precisam de visao estrategica BR |
+| `squad` | Carrega o squad inteiro como skill unica | Onboarding rapido em conversa nova |
 
 ---
 
@@ -68,8 +78,9 @@ O `@head` identifica o que precisa e resolve sozinho.
 ## Estrutura
 
 ```
-trafego-starter/
-├── agents/          # 4 agentes especializados
+squad-trafego-pago/
+├── agents/          # 4 agentes especializados (head, estrategista, gestor, analista)
+├── skills/          # 5 skills/personas extras (criativo, escalador, pixel, pedro-sobral, squad)
 ├── tasks/           # 5 comandos prontos para usar
 ├── workflows/       # Ciclo completo de trafego
 ├── data/            # Base de conhecimento CST (resumos)

@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.0] — 2026-05-10
+
+### Adicionado
+- 5 skills/personas extras em `skills/`:
+  - `criativo` (tier 2): Arquiteto de anuncios — hooks, copy e formatos
+  - `escalador` (tier 2): Escala vertical/horizontal de campanhas
+  - `pixel` (tier 2): Configuracao e debug de Pixel/CAPI
+  - `pedro-sobral` (tier 1): Persona consultiva do Ninja Supremo do Trafego
+  - `squad` (orquestrador): Carrega o squad inteiro como skill unica
+
+### Alterado
+- Repositorio renomeado: `trafego-starter` -> `squad-trafego-pago`
+- Repositorio agora privado (contem material protegido por direitos autorais)
+- Estrutura atualizada: agora 9 personas totais (4 agentes + 5 skills)
+
 ## [1.0.0] — 2026-03-25
 
 ### Adicionado
